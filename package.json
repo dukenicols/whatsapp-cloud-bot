@@ -1,7 +1,7 @@
 {
   "name": "whatsapp-cloud-bot",
-  "version": "0.2.0",
-  "description": "WhatsApp Cloud API bot, part 2: the webhook service",
+  "version": "0.3.0",
+  "description": "WhatsApp Cloud API bot, part 3: the conversation engine",
   "type": "module",
   "license": "MIT",
   "scripts": {
