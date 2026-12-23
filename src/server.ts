@@ -1,4 +1,6 @@
 import { createApp } from "./app.js";
+import { ConversationEngine } from "./conversation.js";
+import { toGraphMessage } from "./outbound.js";
 import type { InboundMessage, StatusUpdate } from "./types.js";
 
 const PORT = Number(process.env.PORT ?? 3000);
@@ -10,8 +12,19 @@ if (!VERIFY_TOKEN || !APP_SECRET) {
   process.exit(1);
 }
 
+// Stand-in for a real orders table.
+const ORDERS: Record<string, string> = {
+  A1001: "shipped",
+  A1002: "delivered",
+  B2002: "processing",
+};
+
+const engine = new ConversationEngine((id) => ORDERS[id]);
+
 async function onMessage(message: InboundMessage): Promise<void> {
-  console.log("message from", message.from, "text:", message.text?.body);
+  const reply = engine.handle(message);
+  // Logged instead of sent: wiring this to a real access token is part 4.
+  console.log("->", JSON.stringify(toGraphMessage(reply)));
 }
 
 async function onStatus(status: StatusUpdate): Promise<void> {
